@@ -167,3 +167,107 @@ if (contactForm) {
     contactForm.reset();
   });
 }
+
+// ----- Testimonial carousel (continuous seamless loop) -----------------------
+document.querySelectorAll("[data-quote-carousel]").forEach((carousel) => {
+  const track = carousel.querySelector("[data-quote-track]");
+  const originalSlides = track ? Array.from(track.children) : [];
+  const prevBtn = carousel.querySelector("[data-quote-prev]");
+  const nextBtn = carousel.querySelector("[data-quote-next]");
+  const dotsWrap = carousel.querySelector("[data-quote-dots]");
+
+  if (!track || !originalSlides.length) return;
+
+  // Duplicate slides once for a seamless infinite loop
+  originalSlides.forEach((slide) => {
+    const clone = slide.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    track.appendChild(clone);
+  });
+
+  const dots = [];
+  if (dotsWrap) {
+    originalSlides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "quote-carousel__dot" + (i === 0 ? " is-active" : "");
+      dot.setAttribute("aria-label", `Jump to story ${i + 1} of ${originalSlides.length}`);
+      dot.addEventListener("click", () => jumpTo(i));
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+  }
+
+  let offset = 0;
+  let paused = false;
+  let lastTime = null;
+  const SPEED_PX_PER_SEC = 38; // steady common speed
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function getStepWidth() {
+    const first = originalSlides[0];
+    if (!first) return 276;
+    const gap = parseFloat(getComputedStyle(track).gap) || 16;
+    return first.getBoundingClientRect().width + gap;
+  }
+
+  function getLoopWidth() {
+    return getStepWidth() * originalSlides.length;
+  }
+
+  function updateDots() {
+    const step = getStepWidth();
+    const activeIndex = Math.floor((offset + step * 0.25) / step) % originalSlides.length;
+    dots.forEach((dot, i) => dot.classList.toggle("is-active", i === activeIndex));
+  }
+
+  function jumpTo(targetIndex) {
+    const step = getStepWidth();
+    const loopWidth = getLoopWidth();
+    const normalized = ((targetIndex % originalSlides.length) + originalSlides.length) % originalSlides.length;
+    offset = (normalized * step) % loopWidth;
+    track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+    updateDots();
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      const step = getStepWidth();
+      const loopWidth = getLoopWidth();
+      offset = (offset - step + loopWidth) % loopWidth;
+      track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+      updateDots();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      const step = getStepWidth();
+      const loopWidth = getLoopWidth();
+      offset = (offset + step) % loopWidth;
+      track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+      updateDots();
+    });
+  }
+
+  carousel.addEventListener("mouseenter", () => { paused = true; });
+  carousel.addEventListener("mouseleave", () => { paused = false; });
+  carousel.addEventListener("focusin", () => { paused = true; });
+  carousel.addEventListener("focusout", () => { paused = false; });
+
+  function tick(now) {
+    if (lastTime !== null && !paused && !reducedMotion) {
+      const dt = (now - lastTime) / 1000;
+      const loopWidth = getLoopWidth();
+      if (loopWidth > 0) {
+        offset = (offset + SPEED_PX_PER_SEC * dt) % loopWidth;
+        track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+        updateDots();
+      }
+    }
+    lastTime = now;
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+});

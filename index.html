@@ -29,6 +29,7 @@
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
       <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
       <symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2zM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
     </defs>
   </svg>
 
@@ -262,9 +263,80 @@
         </div>
       </div>
       <div class="quote__text">
-        <svg class="icon quote__icon" width="38" height="38"><use href="#i-quote"/></svg>
-        <blockquote>“Testimonial”</blockquote>
-        <p class="quote__by">Name N. <span>— Program participant</span></p>
+        <div class="quote-carousel" data-quote-carousel aria-roledescription="carousel" aria-label="Participant stories">
+          <div class="quote-carousel__top">
+            <svg class="icon quote__icon" width="34" height="34"><use href="#i-quote"/></svg>
+            <div class="quote-carousel__controls">
+              <button class="quote-carousel__btn" type="button" data-quote-prev aria-label="Previous story">
+                <svg class="icon" width="18" height="18"><use href="#i-arrow-right" style="transform: rotate(180deg); transform-origin: center;"/></svg>
+              </button>
+              <button class="quote-carousel__btn" type="button" data-quote-next aria-label="Next story">
+                <svg class="icon" width="18" height="18"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quote-carousel__viewport">
+            <div class="quote-carousel__track" data-quote-track>
+
+              <!-- Tile 1: Image icon + brief text + initial -->
+              <article class="quote-tile">
+                <div class="quote-tile__media quote-tile__media--placeholder">
+                  <svg class="icon quote-tile__placeholder-icon" width="32" height="32" aria-label="Image placeholder"><use href="#i-image"/></svg>
+                </div>
+                <blockquote class="quote-tile__quote">“Tuesdays with the little ones have become the brightest part of my week.”</blockquote>
+                <p class="quote-tile__by">M.K. <span>— Aged care resident</span></p>
+              </article>
+
+              <!-- Tile 2: Image icon + brief text + initial -->
+              <article class="quote-tile">
+                <div class="quote-tile__media quote-tile__media--placeholder">
+                  <svg class="icon quote-tile__placeholder-icon" width="32" height="32" aria-label="Image placeholder"><use href="#i-image"/></svg>
+                </div>
+                <blockquote class="quote-tile__quote">“My daughter asks every morning when we’re going back to visit her grand-friends.”</blockquote>
+                <p class="quote-tile__by">S.T. <span>— Parent &amp; caregiver</span></p>
+              </article>
+
+              <!-- Tile 3: Video tile (ready for video file when available) -->
+              <article class="quote-tile quote-tile--video">
+                <div class="quote-tile__media quote-tile__media--video">
+                  <svg class="icon quote-tile__placeholder-icon" width="28" height="28" aria-hidden="true"><use href="#i-image"/></svg>
+                  <!-- When your video file is ready, add src="your-video.mp4" to the <video> tag and remove the placeholder overlay -->
+                  <video class="quote-tile__video" controls playsinline preload="metadata" hidden>
+                    <!-- <source src="videos/participant-story.mp4" type="video/mp4" /> -->
+                  </video>
+                  <div class="quote-tile__play" aria-label="Video testimonial placeholder">
+                    <span class="quote-tile__play-btn">▶</span>
+                    <span class="quote-tile__video-tag">Video · Coming soon</span>
+                  </div>
+                </div>
+                <blockquote class="quote-tile__quote">“Hearing everyone sing together in the lounge brings the whole home alive.”</blockquote>
+                <p class="quote-tile__by">E.L. <span>— Coordinator</span></p>
+              </article>
+
+              <!-- Tile 4: Image icon + brief text + initial -->
+              <article class="quote-tile">
+                <div class="quote-tile__media quote-tile__media--placeholder">
+                  <svg class="icon quote-tile__placeholder-icon" width="32" height="32" aria-label="Image placeholder"><use href="#i-image"/></svg>
+                </div>
+                <blockquote class="quote-tile__quote">“I walked in feeling nervous and left with three new friends and a full heart.”</blockquote>
+                <p class="quote-tile__by">R.D. <span>— Program volunteer</span></p>
+              </article>
+
+              <!-- Tile 5: Image icon + brief text + initial -->
+              <article class="quote-tile">
+                <div class="quote-tile__media quote-tile__media--placeholder">
+                  <svg class="icon quote-tile__placeholder-icon" width="32" height="32" aria-label="Image placeholder"><use href="#i-image"/></svg>
+                </div>
+                <blockquote class="quote-tile__quote">“The training gave our kinder team the confidence to build a lasting partnership.”</blockquote>
+                <p class="quote-tile__by">J.P. <span>— Early childhood educator</span></p>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="quote-carousel__dots" data-quote-dots aria-label="Choose a story"></div>
+        </div>
       </div>
     </section>
 
