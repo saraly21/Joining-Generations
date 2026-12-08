@@ -11,6 +11,8 @@ const mobileNav = document.getElementById("mobile-nav");
 // ----- Newsletter pop-up & persistent banner --------------------------------
 // Set to false if you don't want the pop-up on first load.
 const SHOW_NEWSLETTER_ON_LOAD = true;
+const NEWSLETTER_DELAY_MS = 45000; // 45 seconds
+let newsletterTimer = null;
 
 let banner = document.getElementById("newsletter-banner");
 if (!banner) {
@@ -40,13 +42,19 @@ if (!banner) {
 
 function updateBannerVisibility() {
   if (!banner) return;
+  const shown = sessionStorage.getItem("jg_newsletter_shown") === "1";
   const subscribed = sessionStorage.getItem("jg_newsletter_subscribed") === "1";
   const dismissed = sessionStorage.getItem("jg_newsletter_banner_dismissed") === "1";
   const modalOpen = modal && !modal.hidden;
-  banner.hidden = subscribed || dismissed || modalOpen;
+  banner.hidden = !shown || subscribed || dismissed || modalOpen;
 }
 
 function openNewsletter() {
+  if (newsletterTimer) {
+    clearTimeout(newsletterTimer);
+    newsletterTimer = null;
+  }
+  sessionStorage.setItem("jg_newsletter_shown", "1");
   formView.hidden = false;
   thanksView.hidden = true;
   modal.hidden = false;
@@ -124,12 +132,24 @@ if (surveyForm) {
   });
 }
 
-if (SHOW_NEWSLETTER_ON_LOAD && !sessionStorage.getItem("jg_newsletter_shown")) {
-  sessionStorage.setItem("jg_newsletter_shown", "1");
-  openNewsletter();
-} else {
-  updateBannerVisibility();
+if (
+  SHOW_NEWSLETTER_ON_LOAD &&
+  sessionStorage.getItem("jg_newsletter_shown") !== "1" &&
+  sessionStorage.getItem("jg_newsletter_subscribed") !== "1"
+) {
+  let startTime = Number(sessionStorage.getItem("jg_newsletter_start"));
+  if (!startTime) {
+    startTime = Date.now();
+    sessionStorage.setItem("jg_newsletter_start", String(startTime));
+  }
+  const remainingMs = Math.max(0, NEWSLETTER_DELAY_MS - (Date.now() - startTime));
+  newsletterTimer = setTimeout(() => {
+    if (sessionStorage.getItem("jg_newsletter_shown") !== "1") {
+      openNewsletter();
+    }
+  }, remainingMs);
 }
+updateBannerVisibility();
 
 // ----- Mobile menu ----------------------------------------------------------
 function setMenu(open) {
