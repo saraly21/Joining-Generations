@@ -137,13 +137,14 @@
         <a href="about.html">About us</a>
         <a href="programs.html">Programs</a>
         <a href="events.html">Events</a>
-        <a href="work-with-us.html">Training &amp; Consulting</a>
-        <a href="resources.html">Resources</a>
-        <a href="#contact" data-scroll="contact">Contact</a>
+        <a href="training-resources.html">Training &amp; Resources</a>
+        <a href="news.html">News</a>
+        <a href="get-involved.html">Get Involved</a>
       </nav>
 
       <div class="site-header__actions">
-        <button class="btn-outline-light" data-open-newsletter>Join our newsletter</button>
+        <a href="#contact" class="btn-outline-light" data-scroll="contact">Contact us</a>
+        <button class="btn-accent-light" data-open-newsletter>Join our newsletter</button>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg class="icon icon-menu" width="24" height="24"><use href="#i-menu"/></svg>
           <svg class="icon icon-close" width="24" height="24"><use href="#i-x"/></svg>
@@ -156,9 +157,9 @@
       <a href="about.html">About us <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
       <a href="programs.html">Programs <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
       <a href="events.html">Events <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-      <a href="work-with-us.html">Training &amp; Consulting <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-      <a href="resources.html">Resources <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-      <a href="#contact" data-scroll="contact">Contact <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
+      <a href="training-resources.html">Training &amp; Resources <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
+      <a href="news.html">News <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
+      <a href="get-involved.html">Get Involved <svg class="icon" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
     </nav>
   </header>
 
@@ -338,6 +339,50 @@
       </div>
     </section>
 
+    <!-- ============ SUPPORTERS ============ -->
+    <section id="supporters" class="section section--sand supporters">
+      <div class="container">
+        <div class="supporters__head">
+          <p class="eyebrow eyebrow--rust">Partnerships and supporters</p>
+          <h2 class="supporters__title">Proudly supported by</h2>
+        </div>
+
+        <!-- Replace any <svg> placeholder below with <img src="images/partner-logo.png" alt="Partner name" /> -->
+        <div class="supporters__strip" role="list" aria-label="Supporter logos">
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 1"><circle cx="40" cy="18" r="14" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 2"><rect x="26" y="4" width="28" height="28" rx="3" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 3"><circle cx="32" cy="18" r="12" /><circle cx="48" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 4"><rect x="22" y="6" width="36" height="24" rx="12" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 5"><circle cx="40" cy="18" r="13" fill="none" stroke="currentColor" stroke-width="3.5" /><circle cx="40" cy="18" r="5" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 6"><rect x="27" y="5" width="26" height="26" transform="rotate(45 40 18)" rx="2" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 7"><rect x="20" y="8" width="18" height="20" rx="2" /><circle cx="51" cy="18" r="10" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 8"><circle cx="40" cy="18" r="14" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 9"><rect x="26" y="4" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.5" rx="4" /></svg>
+          </div>
+          <div class="supporters__item" role="listitem">
+            <svg viewBox="0 0 80 36" aria-label="Supporter 10"><rect x="18" y="10" width="44" height="16" rx="8" /></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ EVENTS ============ -->
     <section id="events" class="section section--cream">
       <div class="container grid-events">
@@ -386,7 +431,7 @@
             <span>Customised Training</span>
             <span>Program Consulting</span>
           </div>
-          <a href="work-with-us.html" class="btn btn--ink">Work with us <svg class="icon" width="17" height="17"><use href="#i-arrow-right"/></svg></a>
+          <a href="training-resources.html" class="btn btn--ink">Work with us <svg class="icon" width="17" height="17"><use href="#i-arrow-right"/></svg></a>
         </div>
       </div>
     </section>
@@ -399,11 +444,11 @@
             <p class="eyebrow eyebrow--teal">Open resources</p>
             <h2 class="h2 h2--lg h2--ink">Take it with you.</h2>
           </div>
-          <a href="resources.html" class="link-plain">Browse the library <svg class="icon" width="16" height="16"><use href="#i-arrow-right"/></svg></a>
+          <a href="training-resources.html#open-resources" class="link-plain">Browse the library <svg class="icon" width="16" height="16"><use href="#i-arrow-right"/></svg></a>
         </div>
 
         <div class="resources__grid">
-          <a href="resources.html#resource-01" class="resource resource--link">
+          <a href="training-resources.html#resource-01" class="resource resource--link">
             <div class="resource__top">
               <span class="resource__type">Guide</span>
               <span class="resource__n">01</span>
@@ -415,7 +460,7 @@
             <svg class="icon resource__arrow" width="24" height="24"><use href="#i-arrow-right"/></svg>
           </a>
 
-          <a href="resources.html#resource-02" class="resource resource--link">
+          <a href="training-resources.html#resource-02" class="resource resource--link">
             <div class="resource__top">
               <span class="resource__type">Toolkit</span>
               <span class="resource__n">02</span>
@@ -427,7 +472,7 @@
             <svg class="icon resource__arrow" width="24" height="24"><use href="#i-arrow-right"/></svg>
           </a>
 
-          <a href="resources.html#resource-03" class="resource resource--link">
+          <a href="training-resources.html#resource-03" class="resource resource--link">
             <div class="resource__top">
               <span class="resource__type">Story</span>
               <span class="resource__n">03</span>
